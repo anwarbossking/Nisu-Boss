@@ -1,0 +1,9 @@
+# Cloudflare Tunnel config. Copy to ~/.cloudflared/config.yml and fill in the values.
+# TUNNEL_ID and the credentials path are printed by: cloudflared tunnel create nisu-license
+tunnel: TUNNEL_ID
+credentials-file: /home/YOU/.cloudflared/TUNNEL_ID.json
+
+ingress:
+  - hostname: license.example.com      # your domain (it must be on Cloudflare DNS)
+    service: http://127.0.0.1:3000
+  - service: http_status:404           # anything else is refused
